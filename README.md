@@ -17,12 +17,12 @@ cp .env.example .env
 # Edit .env with your GROQ_API_KEY (get free key at console.groq.com)
 
 # Run on sample questionnaire
-verityshield answer ./tests/fixtures/sample_questionnaire.xlsx \
-  --kb ./tests/trap_kb_combined/developer-workflow \
-  --db ./chroma_db \
-  --out ./output/filled.xlsx \
-  --audit ./output/audit.jsonl \
-  --review ./output/review.html \
+verityshield answer ./tests/fixtures/sample_questionnaire.xlsx `
+  --kb ./tests/trap_kb_combined/developer-workflow `
+  --db ./chroma_db `
+  --out ./output/filled.xlsx `
+  --audit ./output/audit.jsonl `
+  --review ./output/review.html `
   --model qwen/qwen3.8-27b
 ```
 
