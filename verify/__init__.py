@@ -1,0 +1,1 @@
+"""Verification and contradiction detection module."""

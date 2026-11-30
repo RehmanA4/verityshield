@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verityshield"
+version = "0.1.0"
+description = "Autonomous Security Questionnaire Agent for Agentware 2026"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "typer[all]>=0.9.0",
+    "openpyxl>=3.1.0",
+    "pdfplumber>=0.10.0",
+    "python-docx>=1.0.0",
+    "pyyaml>=6.0",
+    "markdown>=3.5",
+    "beautifulsoup4>=4.12.0",
+    "sentence-transformers>=2.5.0",
+    "chromadb>=0.5.0",
+    "google-generativeai>=0.7.0",
+    "pydantic>=2.6.0",
+    "rich>=13.7.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+]
+
+[project.scripts]
+verityshield = "verityshield.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["verityshield*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "W", "UP", "B", "C4", "PTH", "PL", "T20", "SIM", "EXE"]
+ignore = ["S101", "S106", "S311", "PTH118", "PTH123"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "-v --tb=short"
